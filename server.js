@@ -5,10 +5,15 @@ const connectDB = require("./src/db/db");
 
 connectDB();
 
-app.listen(3000, () => {
-    console.log("Server started");
+// Root route
+app.get("/", (req, res) => {
+    res.json({
+        message: "Spotify Backend API is running successfully 🎵"
+    });
 });
 
-require("dotenv").config();
+const PORT = process.env.PORT || 3000;
 
-console.log(process.env.MONGO_URI);
+app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+});
